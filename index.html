@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1.0">
+    <title>EcoMatch - Look Good, Feel Good, Do Good</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        /* Font Imports */
+        @font-face {
+            font-family: 'NotoSerifBold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/NotoSerifCJKsc-Bold.otf');
+        }
+        @font-face {
+            font-family: 'MiSansRegular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Regular.ttf');
+        }
+        @font-face {
+            font-family: 'MiSansMedium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Medium.ttf');
+        }
+        @font-face {
+            font-family: 'MiSansBold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Bold.ttf');
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            margin: 0 auto;
+            font-family: 'MiSansRegular', sans-serif;
+            color: #2c3e50;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-green: #7CB342;
+            --dark-green: #689F38;
+            --light-blue: #87CEEB;
+            --dark-teal: #00695C;
+            --bg-light: #F1F8E9;
+            --bg-blue-light: #E1F5FE;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --white: #ffffff;
+        }
+
+        /* Reusable Components */
+        .container {
+            width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'NotoSerifBold', serif;
+            line-height: 1.2;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'MiSansBold', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 179, 66, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-blue);
+            color: var(--dark-teal);
+        }
+
+        .btn-secondary:hover {
+            background-color: #4FC3F7;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-family: 'MiSansMedium', sans-serif;
+            font-size: 16px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-blue-light) 100%);
+            text-align: center;
+            padding: 120px 0 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-logo-large {
+            height: 120px;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            color: var(--dark-teal);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-tagline {
+            font-size: 32px;
+            font-family: 'MiSansMedium';
+            color: var(--dark-green);
+            margin-bottom: 40px;
+        }
+
+        .hero-stat {
+            font-size: 24px;
+            background: white;
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+            border: 1px solid var(--light-blue);
+        }
+
+        .hero-stat strong {
+            color: #d32f2f;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Challenge Section */
+        #challenge {
+            background-color: #fff;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .challenge-card {
+            background: var(--bg-light);
+            padding: 60px;
+            border-radius: 30px;
+            border-left: 10px solid var(--dark-green);
+        }
+
+        .challenge-text p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .stat-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: var(--dark-teal);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 40px;
+            font-family: 'MiSansBold';
+            margin-bottom: 10px;
+            color: var(--light-blue);
+        }
+
+        /* Insights Section */
+        #insights {
+            background-color: var(--bg-blue-light);
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .insight-icon {
+            font-size: 40px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .quote-box {
+            font-family: 'NotoSerifBold';
+            font-size: 22px;
+            color: var(--dark-teal);
+            font-style: italic;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .citations {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Solution Section */
+        #solution {
+            background-color: white;
+        }
+
+        .solution-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .solution-content {
+            flex: 1;
+        }
+
+        .solution-image {
+            flex: 1.2;
+            position: relative;
+        }
+
+        .solution-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .pitch-box {
+            background: linear-gradient(135deg, var(--dark-green), var(--dark-teal));
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+
+        .pitch-box h4 {
+            margin-bottom: 15px;
+            color: var(--light-blue);
+        }
+
+        .pitch-box p {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+        }
+
+        /* Impact Section */
+        #impact {
+            background-color: var(--bg-light);
+        }
+
+        .sdg-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .sdg-card {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 5px solid;
+        }
+
+        .sdg-8 { border-color: #A21942; }
+        .sdg-9 { border-color: #FD6925; }
+        .sdg-12 { border-color: #BF8B2E; }
+        .sdg-13 { border-color: #3F7E44; }
+
+        .sdg-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .sdg-number {
+            font-family: 'MiSansBold';
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        /* Market & Business Grid */
+        .dual-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .half-section {
+            padding: 100px 80px;
+        }
+
+        #market {
+            background-color: #fff;
+            border-right: 1px solid #eee;
+        }
+
+        #business {
+            background-color: var(--bg-blue-light);
+        }
+
+        .market-stat {
+            font-size: 60px;
+            font-family: 'NotoSerifBold';
+            color: var(--primary-green);
+            margin: 30px 0;
+        }
+
+        .list-check li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+        .list-check i {
+            color: var(--primary-green);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        /* Team Section */
+        #team {
+            background-color: white;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .team-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .member-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 5px solid var(--bg-light);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .member-name {
+            font-size: 22px;
+            font-family: 'NotoSerifBold';
+            margin-bottom: 5px;
+            color: var(--dark-teal);
+        }
+
+        .member-role {
+            font-size: 14px;
+            color: var(--primary-green);
+            font-family: 'MiSansBold';
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .member-contrib {
+            font-size: 14px;
+            color: var(--text-light);
+            padding: 0 10px;
+        }
+
+        /* CTA Section */
+        #cta {
+            background: url('https://a.lovart.ai/artifacts/user/p9kuMvFIXM7EMRi9.png') no-repeat center center;
+            background-size: 100px;
+            background-color: var(--dark-teal);
+            padding: 120px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        #cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 77, 64, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Footer/Recognition */
+        #recognition {
+            background: #1a1a1a;
+            color: #888;
+            padding: 60px 0;
+            font-size: 14px;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .rec-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .rec-list li {
+            margin-bottom: 10px;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo-area">
+                <img src="https://a.lovart.ai/artifacts/user/p9kuMvFIXM7EMRi9.png" alt="EcoMatch Logo" class="logo-img">
+                <span style="font-family: 'NotoSerifBold'; font-size: 24px; color: var(--dark-teal);">EcoMatch</span>
+            </div>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#challenge">Challenge</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                    <li><a href="#solution">Solution</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#market">Market</a></li>
+                    <li><a href="#business">Business</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="https://<username>.github.io/ecomatch/prototype.html" style="color: var(--primary-green);">Prototype</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="container hero-content">
+            <img src="https://a.lovart.ai/artifacts/user/p9kuMvFIXM7EMRi9.png" alt="EcoMatch Logo" class="hero-logo-large">
+            <h1 class="hero-title">EcoMatch</h1>
+            <p class="hero-tagline">EcoMatch helps you look good, feel good, and do good.</p>
+            <div class="hero-stat">
+                <i class="ri-earth-line" style="color: var(--primary-green); vertical-align: middle; margin-right: 10px;"></i>
+                100 billion garments produced yearly — <strong>10% of global CO₂ emissions</strong>
+            </div>
+            <div class="hero-cta-group">
+                <a href="mailto:partners@ecomatch.com" class="btn btn-primary">Partner With Us</a>
+                <a href="mailto:contact@ecomatch.com" class="btn btn-secondary">Join the Journey</a>
+                <a href="mailto:info@ecomatch.com" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section id="challenge" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The Crisis We Can't Ignore</h2>
+            </div>
+            <div class="challenge-grid">
+                <div class="challenge-text">
+                    <p>Fast fashion's affordability and speed come at severe environmental and social costs. Gen Z and Millennials use fashion to express identity, yet this unintentionally fuels overconsumption.</p>
+                    <p>Over 100 billion garments are produced annually, contributing to 10% of global carbon emissions, labor exploitation, and overproduction. Social media FOMO drives constant trend cycles. Sustainable options often feel too expensive or inaccessible.</p>
+                    <p style="font-family: 'MiSansMedium'; color: var(--dark-teal); border-left: 4px solid var(--primary-green); padding-left: 20px; margin-top: 30px;">The core challenge: redesign consumption so sustainable choices feel as exciting, validating, and expressive as fast fashion.</p>
+                </div>
+                <div class="stat-visual">
+                    <div class="stat-box">
+                        <div class="stat-number">10%</div>
+                        <div>Global CO₂ Emissions</div>
+                    </div>
+                    <div class="stat-box" style="background: var(--dark-green);">
+                        <div class="stat-number">100B</div>
+                        <div>Garments Per Year</div>
+                    </div>
+                    <div class="stat-box" style="background: var(--primary-green);">
+                        <div class="stat-number">FOMO</div>
+                        <div>Drives Overconsumption</div>
+                    </div>
+                    <div class="stat-box" style="background: var(--light-blue); color: var(--dark-teal);">
+                        <div class="stat-number">High</div>
+                        <div>Barriers to Entry</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insights" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What We Discovered</h2>
+            </div>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <i class="ri-money-dollar-circle-line insight-icon"></i>
+                    <h3>Price vs. Values</h3>
+                    <p style="margin-top: 15px; font-size: 16px;">Consumers are willing to pay 9-12% more for sustainable goods, yet price remains the top barrier.</p>
+                </div>
+                <div class="insight-card">
+                    <i class="ri-leaf-line insight-icon"></i>
+                    <h3>Trust Deficit</h3>
+                    <p style="margin-top: 15px; font-size: 16px;">Sustainable brands are fragmented; greenwashing creates massive distrust among consumers.</p>
+                </div>
+                <div class="insight-card">
+                    <i class="ri-emotion-line insight-icon"></i>
+                    <h3>Psychology of Shopping</h3>
+                    <p style="margin-top: 15px; font-size: 16px;">Fast fashion is driven by FOMO, novelty, instant gratification, and low cost.</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px;">
+                <div class="quote-box">
+                    "I want to shop sustainably but never know what brands are actually ethical."
+                </div>
+                <div class="quote-box">
+                    "Fast fashion makes me feel stylish, but I hate the guilt."
+                </div>
+            </div>
+            
+            <div class="citations">
+                Sources: Wijngaarden 2024, Lin 2022, GlobeScan 2025
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="section-padding">
+        <div class="container solution-container">
+            <div class="solution-content">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Our Net-Positive Innovation</h2>
+                <p style="margin-bottom: 20px;">A dating-app-inspired platform that matches users with sustainable brands based on their style and values. Users build a style profile (aesthetic, brands they love, causes they care about).</p>
+                <p style="margin-bottom: 20px;">EcoMatch connects them to verified sustainable companies aligned with their identity. This solves the 'I never know what to wear' frustration and eliminates greenwashing confusion. It makes sustainable discovery fun, effortless, and identity-driven.</p>
+                
+                <div class="pitch-box">
+                    <h4>The 1-Minute Pitch</h4>
+                    <p>"Imagine if your dating app cared about the planet as much as you do. What if it could match you with brands that share your values, your style, and your sense of self? That's EcoMatch. We're not just selling clothes—we're redesigning how people think about fashion."</p>
+                </div>
+            </div>
+            <div class="solution-image">
+                <img src="https://a.lovart.ai/artifacts/agent/CwAnD2InbayxkXL2.png" alt="EcoMatch App Interface">
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Net Positive by Design</h2>
+                <p style="max-width: 800px; margin: 20px auto;">Reduces textile waste through outfit generation & mindful shopping. Supports ethical labor. Encourages slower, economical fashion. Builds community around conscious consumption. Strengthens resale, rental, and repair markets.</p>
+            </div>
+            
+            <div class="sdg-grid">
+                <div class="sdg-card sdg-8">
+                    <i class="ri-briefcase-4-fill sdg-icon" style="color: #A21942;"></i>
+                    <div class="sdg-number">SDG 8</div>
+                    <div style="font-size: 14px;">Decent Work</div>
+                </div>
+                <div class="sdg-card sdg-9">
+                    <i class="ri-community-fill sdg-icon" style="color: #FD6925;"></i>
+                    <div class="sdg-number">SDG 9</div>
+                    <div style="font-size: 14px;">Industry Innovation</div>
+                </div>
+                <div class="sdg-card sdg-12">
+                    <i class="ri-recycle-fill sdg-icon" style="color: #BF8B2E;"></i>
+                    <div class="sdg-number">SDG 12</div>
+                    <div style="font-size: 14px;">Responsible Consumption</div>
+                </div>
+                <div class="sdg-card sdg-13">
+                    <i class="ri-earth-fill sdg-icon" style="color: #3F7E44;"></i>
+                    <div class="sdg-number">SDG 13</div>
+                    <div style="font-size: 14px;">Climate Action</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DUAL SECTION: MARKET & BUSINESS -->
+    <div class="dual-section">
+        <div id="market" class="half-section">
+            <h2 class="section-title" style="text-align: left;">Why This Works</h2>
+            <div class="market-stat">$8.6 Billion</div>
+            <p style="font-weight: bold; margin-bottom: 20px;">Projected Sustainable Fashion Market by 2030</p>
+            <p style="margin-bottom: 30px;"><strong>Target Audience:</strong> Gen Z (18-24), Millennials (25-40), conscious consumers, fashion-forward eco-enthusiast.</p>
+            <ul class="list-check">
+                <li><i class="ri-check-double-fill"></i> 75% of Gen Z prioritize sustainability</li>
+                <li><i class="ri-check-double-fill"></i> Merges swiping with verified sustainability</li>
+                <li><i class="ri-check-double-fill"></i> Unique blend of identity, impact, and discovery</li>
+            </ul>
+        </div>
+
+        <div id="business" class="half-section">
+            <h2 class="section-title" style="text-align: left;">Our Path Forward</h2>
+            
+            <h3 style="font-size: 24px; margin: 30px 0 15px; color: var(--dark-teal);">Revenue Streams</h3>
+            <ul class="list-check">
+                <li><i class="ri-money-dollar-box-line"></i> Affiliate partnerships</li>
+                <li><i class="ri-store-2-line"></i> Brand placements</li>
+                <li><i class="ri-vip-crown-line"></i> Premium styling tools</li>
+            </ul>
+
+            <h3 style="font-size: 24px; margin: 30px 0 15px; color: var(--dark-teal);">Next Steps</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <span class="btn-secondary" style="padding: 10px 20px; border-radius: 8px; font-size: 14px;">Pilot Testing</span>
+                <span class="btn-secondary" style="padding: 10px 20px; border-radius: 8px; font-size: 14px;">Brand Onboarding</span>
+                <span class="btn-secondary" style="padding: 10px 20px; border-radius: 8px; font-size: 14px;">University Rollout</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM -->
+    <section id="team" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The People Behind EcoMatch</h2>
+            </div>
+            <div class="team-grid">
+                <!-- Alonso -->
+                <div class="team-member">
+                    <img src="https://a.lovart.ai/artifacts/user/TZqOXGkGaCaOtIuF.jpeg" alt="Alonso" class="member-photo">
+                    <div class="member-name">Alonso</div>
+                    <div class="member-role">Research & Data Analysis</div>
+                    <div class="member-contrib">Analyzed 100+ sustainable fashion brands for verification</div>
+                </div>
+                <!-- Karolina -->
+                <div class="team-member">
+                    <img src="https://a.lovart.ai/artifacts/user/4ws4cGZlLI1AYeHX.jpeg" alt="Karolina" class="member-photo">
+                    <div class="member-name">Karolina</div>
+                    <div class="member-role">User Experience Design</div>
+                    <div class="member-contrib">Designed the swiping interface and brand matching algorithm</div>
+                </div>
+                <!-- Michelle -->
+                <div class="team-member">
+                    <img src="https://a.lovart.ai/artifacts/user/dfK94mDVnA0kaMZ3.jpeg" alt="Michelle" class="member-photo">
+                    <div class="member-name">Michelle</div>
+                    <div class="member-role">Sustainability Verification</div>
+                    <div class="member-contrib">Built the third-party certification system for brands</div>
+                </div>
+                <!-- Ashlay -->
+                <div class="team-member">
+                    <img src="https://a.lovart.ai/artifacts/user/KOBpIkKhYF5Rq3Bh.jpeg" alt="Ashlay" class="member-photo">
+                    <div class="member-name">Ashlay</div>
+                    <div class="member-role">Marketing & Outreach</div>
+                    <div class="member-contrib">Developed the Gen Z engagement strategy</div>
+                </div>
+                <!-- Cristian -->
+                <div class="team-member">
+                    <img src="https://a.lovart.ai/artifacts/user/Lgiat0U5S87ehu7Q.jpeg" alt="Cristian" class="member-photo">
+                    <div class="member-name">Cristian</div>
+                    <div class="member-role">Community Building</div>
+                    <div class="member-contrib">Created the fashion-forward content and social media campaigns</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="section-padding" style="background: var(--dark-teal); padding: 0;">
+        <div id="cta">
+            <div class="container cta-content">
+                <h2 class="section-title" style="color: white; border-bottom-color: white;">Join Us</h2>
+                <p style="color: rgba(255,255,255,0.8); font-size: 24px;">Partner With EcoMatch | Test Our Prototype | Support Our Pilot</p>
+                <div class="cta-buttons">
+                    <a href="mailto:partners@ecomatch.com" class="btn btn-primary">Partner With Us</a>
+                    <a href="https://<username>.github.io/ecomatch/prototype.html" class="btn btn-secondary" style="background: white; color: var(--dark-teal);">Test Prototype</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / RECOGNITION -->
+    <footer id="recognition">
+        <div class="container">
+            <div class="rec-grid">
+                <div class="rec-column">
+                    <h4>Credits & Recognition</h4>
+                    <ul class="rec-list">
+                        <li>Wijngaarden, A. (2024). Sustainable Consumption Patterns. Journal of Environmental Economics.</li>
+                        <li>Lin, Y. (2022). Fast Fashion Impact Analysis. Sustainability Research Review.</li>
+                        <li>GlobeScan. (2025). Global Sustainability Attitudes Survey.</li>
+                    </ul>
+                </div>
+                <div class="rec-column">
+                    <h4>Tools & Feedback</h4>
+                    <p style="margin-bottom: 15px;">
+                        <span class="ai-badge">Lovart.ai</span>
+                        <span class="ai-badge">Turboscribe</span>
+                        <span class="ai-badge">ChatGPT</span>
+                    </p>
+                    <p style="font-style: italic; color: #bbb;">Mentor Feedback: "This approach has real potential to shift consumer behavior."</p>
+                    <p style="margin-top: 20px; color: #555;">&copy; 2025 EcoMatch. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

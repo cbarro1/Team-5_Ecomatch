@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1.0">
+    <title>EcoMatch Prototype Showcase</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'MiSans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Regular.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Bold.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Medium.ttf');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            min-height: 100vh;
+            background-color: #F5F9FA;
+            font-family: 'MiSans-Regular', sans-serif;
+            color: #1A2B3C;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            padding: 40px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'MiSans-Bold', sans-serif;
+            font-size: 28px;
+            color: #2C3E50;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #7CB342;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 80px 0 60px;
+            max-width: 1200px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(135, 206, 235, 0.15);
+            color: #0277BD;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'MiSans-Medium';
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'MiSans-Bold';
+            font-size: 64px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1A2B3C 0%, #455A64 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-family: 'MiSans-Regular';
+            font-size: 32px;
+            color: #546E7A;
+            font-weight: normal;
+        }
+
+        /* Video Player Container */
+        .video-container {
+            width: 1400px;
+            height: 788px; /* 16:9 approx */
+            background: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 80px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* Video Content Placeholder / Thumbnail Design */
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #E1F5FE 0%, #F1F8E9 100%);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Decorative Abstract Elements inside Video */
+        .decorative-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+        .blob-1 { width: 600px; height: 600px; background: #B3E5FC; top: -100px; right: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: #DCEDC8; bottom: -50px; left: -50px; }
+
+        /* Mockup UI inside video to represent "Prototype" */
+        .app-mockup {
+            width: 320px;
+            height: 600px;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #fff;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #90A4AE;
+        }
+
+        .app-card {
+            flex: 1;
+            background: #ECEFF1;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .card-img-placeholder {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #CFD8DC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: #fff;
+        }
+
+        .card-info {
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .app-actions {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Play Button Overlay */
+        .play-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            backdrop-filter: blur(2px);
+        }
+
+        .play-btn-large {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+        .play-btn-large i {
+            font-size: 40px;
+            color: #7CB342;
+            margin-left: 6px; /* Optical correction */
+        }
+
+        /* Video Controls Bar */
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .control-icon {
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 35%;
+            height: 100%;
+            background: #87CEEB;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        .time-stamp {
+            color: #fff;
+            font-family: 'MiSans-Medium';
+            font-size: 14px;
+        }
+
+        /* Description Section */
+        .description-section {
+            max-width: 900px;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .description-text {
+            font-size: 24px;
+            line-height: 1.6;
+            color: #455A64;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            width: 1200px;
+        }
+
+        .feature-item {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: #F1F8E9;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 24px;
+            color: #7CB342;
+            font-size: 32px;
+        }
+        
+        .feature-icon.blue {
+            background: #E1F5FE;
+            color: #039BE5;
+        }
+
+        .feature-title {
+            font-family: 'MiSans-Bold';
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #263238;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #78909C;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            width: 100%;
+            background: #fff;
+            padding: 100px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05), transparent);
+        }
+
+        .cta-title {
+            font-family: 'MiSans-Bold';
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #263238;
+        }
+
+        .cta-text {
+            font-size: 20px;
+            color: #546E7A;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 24px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-family: 'MiSans-Bold';
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #7CB342;
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(124, 179, 66, 0.3);
+            border: none;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #0288D1;
+            border: 2px solid #87CEEB;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            text-align: center;
+            color: #90A4AE;
+            font-size: 16px;
+            width: 100%;
+            background: #fff;
+            border-top: 1px solid #ECEFF1;
+        }
+
+        .contact-link {
+            color: #7CB342;
+            font-family: 'MiSans-Medium';
+            text-decoration: none;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* Grid pattern overlay for soft tech feel */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(124, 179, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 179, 66, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ri-leaf-fill"></i>
+            <span>EcoMatch</span>
+        </div>
+        <div class="nav-links">
+            <!-- Simplified Nav for visuals -->
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header-section">
+        <div class="tag">Prototype Showcase</div>
+        <h1>EcoMatch Prototype - Watch Our Innovation in Action</h1>
+        <h2>Experience the Future of Sustainable Fashion</h2>
+    </header>
+
+    <!-- Main Content: Video Player -->
+    <section class="video-container">
+        <div class="video-thumbnail">
+            <!-- Abstract Background Blobs -->
+            <div class="decorative-blob blob-1"></div>
+            <div class="decorative-blob blob-2"></div>
+
+            <!-- Mobile App Mockup to Visualize Prototype Content -->
+            <div class="app-mockup">
+                <div class="app-header">
+                    <i class="ri-menu-2-line"></i>
+                    <span style="font-size: 14px; font-family: 'MiSans-Bold'; color:#546E7A;">EcoMatch</span>
+                    <i class="ri-user-smile-line"></i>
+                </div>
+                <div class="app-card">
+                    <div class="card-img-placeholder">
+                        <i class="ri-t-shirt-2-line" style="font-size: 64px; color: #B0BEC5;"></i>
+                    </div>
+                    <div class="card-info">
+                        <div style="font-family: 'MiSans-Bold'; font-size: 14px; color: #37474F;">Organic Cotton Tee</div>
+                        <div style="font-size: 12px; color: #78909C; margin-top: 4px;">100% Sustainable • Ethically Made</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <div class="action-btn" style="background: #fff; color: #FF7043;"><i class="ri-close-line"></i></div>
+                    <div class="action-btn" style="background: #7CB342; color: #fff; width: 60px; height: 60px; font-size: 28px;"><i class="ri-heart-line"></i></div>
+                </div>
+            </div>
+
+            <!-- Overlay Play Button -->
+            <div class="play-overlay">
+                <div class="play-btn-large">
+                    <i class="ri-play-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="video-controls">
+            <i class="ri-play-fill control-icon"></i>
+            <span class="time-stamp">00:00</span>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <span class="time-stamp">02:14</span>
+            <i class="ri-volume-up-fill control-icon"></i>
+            <i class="ri-fullscreen-fill control-icon"></i>
+        </div>
+    </section>
+
+    <!-- Text Description -->
+    <section class="description-section">
+        <p class="description-text">
+            Watch how EcoMatch transforms sustainable fashion discovery through an innovative dating-app interface. This prototype demonstrates the swiping experience, style profile builder, and brand matching algorithm that connects users with verified eco-friendly brands.
+        </p>
+    </section>
+
+    <!-- Features Breakdown Grid -->
+    <section class="feature-grid">
+        <div class="feature-item">
+            <div class="feature-icon">
+                <i class="ri-hand-coin-line"></i>
+            </div>
+            <h3 class="feature-title">Swiping Interface</h3>
+            <p class="feature-desc">Intuitive discovery mechanism designed to make finding sustainable fashion fun and engaging.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon blue">
+                <i class="ri-magic-line"></i>
+            </div>
+            <h3 class="feature-title">Style Profile</h3>
+            <p class="feature-desc">Smart builder that understands your aesthetic preferences and ethical values.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">
+                <i class="ri-shake-hands-line"></i>
+            </div>
+            <h3 class="feature-title">Smart Matching</h3>
+            <p class="feature-desc">Our algorithm connects you with verified brands that align with your sustainability goals.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-title">Ready to see how it works?</h2>
+        <p class="cta-text">Try our prototype today or partner with us to bring this vision to life.</p>
+        <div class="btn-group">
+            <a href="#" class="btn btn-primary">
+                <i class="ri-gamepad-line"></i>
+                Try Prototype
+            </a>
+            <a href="mailto:partners@ecomatch.com" class="btn btn-secondary">
+                <i class="ri-mail-send-line"></i>
+                Contact Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2023 EcoMatch Inc. All rights reserved.</p>
+            <a href="mailto:partners@ecomatch.com" class="contact-link">partners@ecomatch.com</a>
+        </div>
+    </footer>
+
+</body>
+</html>
